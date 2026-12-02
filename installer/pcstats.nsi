@@ -25,6 +25,13 @@ Unicode true
 !define SOURCE_NOTICES "..\THIRD-PARTY-NOTICES.md"
 !define SOURCE_README "..\README.md"
 
+; O executavel tem de existir quando o instalador e gerado: os caminhos acima
+; sao relativos ao script e nao existem na maquina de quem instala.
+!if /FILEEXISTS "${SOURCE_EXE}"
+!else
+    !error "pcstats.exe nao encontrado em target\release. Compile antes com: cargo build --release -p pcstats"
+!endif
+
 Name "${APP_NAME} ${APP_VERSION}"
 OutFile "..\target\release\${APP_ID}-${APP_VERSION}-setup.exe"
 InstallDir "$PROGRAMFILES64\${APP_ID}"
@@ -60,15 +67,13 @@ VIAddVersionKey "LegalCopyright" "MIT"
 
 !insertmacro MUI_LANGUAGE "PortugueseBR"
 
-; Antes de qualquer pagina: o executavel e o driver.
+; Antes de qualquer pagina: o driver.
 Function .onInit
     ; O programa e de 64 bits e as chaves ficam na visao de 64 bits.
     SetRegView 64
-    IfFileExists "${SOURCE_EXE}" exeOk
-    MessageBox MB_OK|MB_ICONSTOP "pcstats.exe nao encontrado em target\release.$\n$\nCompile antes com:$\n    cargo build --release -p pcstats$\n$\ne rode o makensis de novo."
-    Abort
-
-exeOk:
+    ; Instalacao para todos os usuarios: atalhos no menu Iniciar e na area de
+    ; trabalho comuns, a condizer com %ProgramFiles%.
+    SetShellVarContext all
     ReadRegStr $0 HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\PawnIO" "InstallLocation"
     StrCmp $0 "" checkDefault havePawnIo
 
@@ -76,6 +81,7 @@ checkDefault:
     IfFileExists "$PROGRAMFILES64\PawnIO\PawnIOLib.dll" havePawnIo warnPawnIo
 
 warnPawnIo:
+    IfSilent havePawnIo
     MessageBox MB_YESNO|MB_ICONEXCLAMATION "O driver PawnIO nao foi encontrado.$\n$\nEle e o que permite ler temperatura, clock, tensao e potencia da CPU. Sem ele o programa abre normalmente e mostra o resto, so com os campos da CPU vazios.$\n$\nAbrir a pagina do driver agora?" IDNO havePawnIo
     ExecShell "open" "${APP_SITE}"
 
@@ -122,6 +128,7 @@ SectionEnd
 
 Section "Uninstall"
     SetRegView 64
+    SetShellVarContext all
 
     Delete "$INSTDIR\${APP_EXE}"
     Delete "$INSTDIR\LICENSE"
@@ -142,6 +149,7 @@ Section "Uninstall"
     ; antes de apagar.
     IfFileExists "$APPDATA\${APP_ID}\*.*" askData done
 askData:
+    IfSilent done
     MessageBox MB_YESNO|MB_ICONQUESTION "Apagar tambem os perfis, o atalho de teclado e os arquivos de registro em %APPDATA%\${APP_ID}?" IDNO done
     RMDir /r "$APPDATA\${APP_ID}"
 done:
