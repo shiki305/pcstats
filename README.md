@@ -1,4 +1,4 @@
-# undervolt e visualizador de temperatura e uso
+# PcStats
 
 Monitor de hardware para Windows (AMD Ryzen + NVIDIA): mostra temperaturas, uso,
 clocks e potência numa janela própria e num overlay fino sobre o jogo — e aplica,
