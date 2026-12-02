@@ -15,7 +15,7 @@ members = [
     "crates/status-probe",
     "crates/smu-probe",
     "crates/oc-probe",
-    "crates/pc-monitor",
+    "crates/pcstats",
 ]
 
 [workspace.package]

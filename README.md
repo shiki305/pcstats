@@ -1,6 +1,7 @@
 # PcStats
 
-Monitor de hardware para Windows (AMD Ryzen + NVIDIA): mostra temperaturas, uso,
+PcStats é um monitor de hardware para Windows (AMD Ryzen + NVIDIA): mostra
+temperaturas, uso,
 clocks e potência numa janela própria e num overlay fino sobre o jogo — e aplica,
 **por clique explícito**, um perfil manual e estático de clock e tensão na CPU e
 um teto de potência na GPU.
@@ -70,10 +71,10 @@ Fora do escopo, de propósito: Curve Optimizer e limites PPT/TDC/EDC.
 
 ## Perfis, histórico, registro e bandeja — marco 6
 
-- **Perfis** (`%APPDATA%\pc-monitor\profiles.txt`): nome, clock, tensão e teto de
+- **Perfis** (`%APPDATA%\pcstats\profiles.txt`): nome, clock, tensão e teto de
   potência. *Salvar atual* guarda o que está nos campos; *Aplicar* liga os dois de
   uma vez, com a mesma contagem de 15 segundos.
-- **Registro em CSV** (`%APPDATA%\pc-monitor\registro.csv`, ligado na Config):
+- **Registro em CSV** (`%APPDATA%\pcstats\registro.csv`, ligado na Config):
   uma linha por segundo, com `;` como separador e vírgula decimal, no formato
   `hora;cpu_temp;cpu_clock;cpu_volts;cpu_watts;cpu_uso;gpu_temp;gpu_uso;gpu_watts;ram_uso;vram_uso;limite`.
   Ao passar de 5 MB, o arquivo atual vira `registro.antigo.csv` e um novo começa.
@@ -98,8 +99,8 @@ Fora do escopo, de propósito: Curve Optimizer e limites PPT/TDC/EDC.
 ## Executar
 
 ```powershell
-cargo build --release -p pc-monitor
-Start-Process '.\target\release\pc-monitor.exe' -Verb RunAs
+cargo build --release -p pcstats
+Start-Process '.\target\release\pcstats.exe' -Verb RunAs
 ```
 
 O manifesto embutido já pede elevação, então o `RunAs` é só para o build atual
@@ -108,22 +109,22 @@ sair elevado; sem ele, a janela abre igual, sem as leituras de CPU.
 ## Instalador
 
 ```powershell
-cargo build --release -p pc-monitor
-makensis installer\pc-monitor.nsi
+cargo build --release -p pcstats
+makensis installer\pcstats.nsi
 ```
 
-Sai `target\release\pc-monitor-0.1.0-setup.exe`. O script instala o executável,
-a licença, as notas de terceiros e o README em `%ProgramFiles%\pc-monitor`,
+Sai `target\release\pcstats-0.1.0-setup.exe`. O script instala o executável,
+a licença, as notas de terceiros e o README em `%ProgramFiles%\pcstats`,
 registra a desinstalação em *Aplicativos e recursos*, cria atalhos e, se o PawnIO
 não estiver presente, avisa e oferece a página do driver antes de continuar.
-O desinstalador pergunta antes de apagar os arquivos de `%APPDATA%\pc-monitor`.
+O desinstalador pergunta antes de apagar os arquivos de `%APPDATA%\pcstats`.
 
 Requer o [NSIS 3](https://nsis.sourceforge.io/) para gerar o pacote; o programa
 em si não precisa dele. Se o `makensis` não estiver no PATH, use o caminho
 completo:
 
 ```powershell
-& "${env:ProgramFiles(x86)}\NSIS\makensis.exe" installer\pc-monitor.nsi
+& "${env:ProgramFiles(x86)}\NSIS\makensis.exe" installer\pcstats.nsi
 ```
 
 ## Probes de validação
@@ -157,7 +158,7 @@ cargo run -p oc-probe
 | `sensor-hub` | Junta tudo num `Snapshot`, roda a coleta numa thread e monta a linha do CSV |
 | `ryzen-tune` | A escrita estática no SMU e a codificação SVI2 |
 | `lucide` | Geometria dos ícones, com desenho próprio |
-| `pc-monitor` | A janela egui, o overlay, a bandeja e o instalador |
+| `pcstats` | A janela egui, o overlay, a bandeja e o instalador |
 | `tctl-probe`, `nvml-probe`, `status-probe` | Binários de validação |
 | `smu-probe`, `oc-probe` | Probes do mailbox SMU, usados para achar a ordem dos comandos |
 
@@ -177,7 +178,7 @@ cargo run -p oc-probe
 cargo test -p lucide -p sensor-ryzen -p sensor-hub -p ryzen-tune
 ```
 
-O crate `pc-monitor` não tem testes executáveis: o manifesto de elevação é
+O crate `pcstats` não tem testes executáveis: o manifesto de elevação é
 embutido em todo binário, e o binário de teste herda a exigência de
 administrador. Por isso a lógica pura (decodificação, detecção de limitação e a
 linha do CSV) mora nos crates de sensor, onde é testada.

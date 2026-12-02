@@ -2,7 +2,7 @@
 //!
 //! Overlay mode has no title bar, so the hotkey is the reliable way back: it
 //! fires whichever window has focus, game included. The combination is chosen
-//! in the app and kept in `%APPDATA%\pc-monitor\hotkey.txt`, so it survives a
+//! in the app and kept in `%APPDATA%\pcstats\hotkey.txt`, so it survives a
 //! restart without a settings format.
 
 use std::ffi::c_void;
@@ -304,7 +304,7 @@ impl Hotkeys {
 }
 
 unsafe fn message_loop() {
-    let class_name = wide("pc-monitor-hotkey");
+    let class_name = wide("pcstats-hotkey");
     let class = WndClassW {
         style: 0,
         wnd_proc: Some(window_proc),
@@ -365,10 +365,10 @@ unsafe fn message_loop() {
     }
 }
 
-/// `%APPDATA%\pc-monitor\hotkey.txt`.
+/// `%APPDATA%\pcstats\hotkey.txt`.
 fn config_path() -> Option<PathBuf> {
     let base = std::env::var_os("APPDATA")?;
-    Some(PathBuf::from(base).join("pc-monitor").join("hotkey.txt"))
+    Some(PathBuf::from(base).join("pcstats").join("hotkey.txt"))
 }
 
 /// The saved combination, or the default when nothing usable is saved.

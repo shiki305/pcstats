@@ -38,7 +38,7 @@
 
 - <https://github.com/emilk/egui>, MIT OR Apache-2.0. Used here under the MIT
   option.
-- Draws the window in `crates/pc-monitor`.
+- Draws the window in `crates/pcstats`.
 
 ## nvml-wrapper
 
@@ -50,14 +50,14 @@
 
 - <https://github.com/emilk/egui_plot>, MIT OR Apache-2.0. Used here under the
   MIT option.
-- Draws the history charts in `crates/pc-monitor`.
+- Draws the history charts in `crates/pcstats`.
 
 ## raw-window-handle
 
 - <https://github.com/rust-windowing/raw-window-handle>, MIT OR Apache-2.0.
 - Used here under the MIT option.
 - Carries the OS window handle from eframe to the overlay bounds check in
-  `crates/pc-monitor/src/screen.rs`.
+  `crates/pcstats/src/screen.rs`.
 
 ## Windows APIs
 
@@ -65,7 +65,7 @@
   the overlay window, the native menu, the global hotkey and the notification
   area are written by hand in this project (`crates/pawnio/src/win.rs`,
   `crates/sensor-cpu-use`, `crates/sensor-memory`,
-  `crates/pc-monitor/src/{screen,menu,hotkey,tray}.rs`). No third-party Windows
+  `crates/pcstats/src/{screen,menu,hotkey,tray}.rs`). No third-party Windows
   wrapper crate is used; the APIs themselves are documented at
   <https://learn.microsoft.com/windows/win32/>.
 

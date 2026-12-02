@@ -41,7 +41,7 @@ const MF_STRING: u32 = 0x0000;
 const IDI_APPLICATION: usize = 32512;
 
 /// Text shown when the pointer rests on the icon.
-const TOOLTIP: &str = "Monitor de hardware";
+const TOOLTIP: &str = "PcStats";
 
 /// Menu item identifiers.
 const MENU_SHOW: usize = 1;
@@ -403,7 +403,7 @@ fn wake_main() {
 }
 
 fn message_loop() {
-    let class_name = wide("pc-monitor-tray");
+    let class_name = wide("pcstats-tray");
     let class = WndClassW {
         style: 0,
         wnd_proc: Some(window_proc),

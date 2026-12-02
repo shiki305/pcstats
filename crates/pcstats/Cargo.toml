@@ -1,5 +1,5 @@
 [package]
-name = "pc-monitor"
+name = "pcstats"
 description = "Desktop window with CPU, GPU and memory sensors"
 version.workspace = true
 edition.workspace = true
@@ -8,7 +8,7 @@ rust-version.workspace = true
 publish = false
 
 [[bin]]
-name = "pc-monitor"
+name = "pcstats"
 path = "src/main.rs"
 
 [dependencies]

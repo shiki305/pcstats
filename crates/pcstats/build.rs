@@ -1,4 +1,4 @@
-//! Embeds `pc-monitor.manifest` into the executable.
+//! Embeds `pcstats.manifest` into the executable.
 //!
 //! The manifest is what makes Windows show the UAC prompt: it declares
 //! `requireAdministrator`, so the process always starts elevated and PawnIO
@@ -8,7 +8,7 @@
 use std::path::Path;
 
 fn main() {
-    let manifest = Path::new(env!("CARGO_MANIFEST_DIR")).join("pc-monitor.manifest");
+    let manifest = Path::new(env!("CARGO_MANIFEST_DIR")).join("pcstats.manifest");
     let manifest = manifest
         .to_str()
         .expect("manifest path is valid UTF-8")
@@ -21,5 +21,5 @@ fn main() {
     println!("cargo:rustc-link-arg-bins=/MANIFEST:EMBED");
     println!("cargo:rustc-link-arg-bins=/MANIFESTUAC:NO");
     println!("cargo:rustc-link-arg-bins=/MANIFESTINPUT:{manifest}");
-    println!("cargo:rerun-if-changed=pc-monitor.manifest");
+    println!("cargo:rerun-if-changed=pcstats.manifest");
 }

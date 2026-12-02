@@ -200,7 +200,7 @@ fn profiles_page(
         );
         widgets::note(
             ui,
-            "Os perfis ficam em %APPDATA%\\pc-monitor\\profiles.txt e nada é aplicado ao abrir o programa.",
+            "Os perfis ficam em %APPDATA%\\pcstats\\profiles.txt e nada é aplicado ao abrir o programa.",
         );
     });
 }
@@ -321,7 +321,7 @@ fn settings_page(ui: &mut egui::Ui, settings: &mut Settings<'_>, outcomes: &mut 
         );
         widgets::note(
             ui,
-            "Fica em %APPDATA%\\pc-monitor. Ao passar de 5 MB, o arquivo atual vira registro.antigo.csv e um novo começa; nada é escrito com a chave desligada.",
+            "Fica em %APPDATA%\\pcstats. Ao passar de 5 MB, o arquivo atual vira registro.antigo.csv e um novo começa; nada é escrito com a chave desligada.",
         );
     });
 }
@@ -904,7 +904,7 @@ fn about(
         widgets::kv(
             ui,
             "Perfis, registro e atalho",
-            Some("%APPDATA%\\pc-monitor".to_owned()),
+            Some("%APPDATA%\\pcstats".to_owned()),
             theme::MUTED,
         );
         if let Some(file) = &settings.log_file {

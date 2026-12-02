@@ -2,21 +2,21 @@
 ;
 ; Requer o NSIS 3 (makensis). Para gerar o pacote:
 ;
-;   cargo build --release -p pc-monitor
-;   makensis installer\pc-monitor.nsi
+;   cargo build --release -p pcstats
+;   makensis installer\pcstats.nsi
 ;
-; O resultado sai em target\release\pc-monitor-<versao>-setup.exe.
-; O script espera pc-monitor.exe ja compilado em ..\target\release\ e aborta
+; O resultado sai em target\release\pcstats-<versao>-setup.exe.
+; O script espera pcstats.exe ja compilado em ..\target\release\ e aborta
 ; com uma mensagem clara quando ele nao esta la.
 
 Unicode true
 !include "MUI2.nsh"
 
-!define APP_NAME "Monitor de hardware"
-!define APP_ID "pc-monitor"
+!define APP_NAME "PcStats"
+!define APP_ID "pcstats"
 !define APP_VERSION "0.1.0"
-!define APP_PUBLISHER "pc-monitor"
-!define APP_EXE "pc-monitor.exe"
+!define APP_PUBLISHER "pcstats"
+!define APP_EXE "pcstats.exe"
 !define APP_SITE "https://pawnio.eu"
 !define UNINST_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP_ID}"
 
@@ -65,7 +65,7 @@ Function .onInit
     ; O programa e de 64 bits e as chaves ficam na visao de 64 bits.
     SetRegView 64
     IfFileExists "${SOURCE_EXE}" exeOk
-    MessageBox MB_OK|MB_ICONSTOP "pc-monitor.exe nao encontrado em target\release.$\n$\nCompile antes com:$\n    cargo build --release -p pc-monitor$\n$\ne rode o makensis de novo."
+    MessageBox MB_OK|MB_ICONSTOP "pcstats.exe nao encontrado em target\release.$\n$\nCompile antes com:$\n    cargo build --release -p pcstats$\n$\ne rode o makensis de novo."
     Abort
 
 exeOk:
@@ -103,7 +103,7 @@ Section "${APP_NAME}" SecMain
     WriteRegDWORD HKLM "${UNINST_KEY}" "NoModify" 1
     WriteRegDWORD HKLM "${UNINST_KEY}" "NoRepair" 1
 
-    ; Permite digitar "pc-monitor" no Executar.
+    ; Permite digitar "pcstats" no Executar.
     WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\App Paths\${APP_EXE}" "" "$INSTDIR\${APP_EXE}"
     WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\App Paths\${APP_EXE}" "Path" "$INSTDIR"
 

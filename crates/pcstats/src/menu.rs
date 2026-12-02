@@ -13,7 +13,7 @@ type Hwnd = *mut c_void;
 type Hmenu = *mut c_void;
 type WndProc = unsafe extern "system" fn(Hwnd, u32, usize, isize) -> isize;
 
-const CLASS_NAME: &str = "pc-monitor-menu";
+const CLASS_NAME: &str = "pcstats-menu";
 
 const MF_STRING: u32 = 0x0000_0000;
 const TPM_RETURNCMD: u32 = 0x0000_0100;

@@ -62,11 +62,11 @@ pub enum ProfileAction {
     Delete(usize),
 }
 
-/// Where the profiles live: `%APPDATA%\pc-monitor\profiles.txt`.
+/// Where the profiles live: `%APPDATA%\pcstats\profiles.txt`.
 fn store_path() -> Option<PathBuf> {
     let base = std::env::var_os("APPDATA")?;
     let mut path = PathBuf::from(base);
-    path.push("pc-monitor");
+    path.push("pcstats");
     path.push("profiles.txt");
     Some(path)
 }

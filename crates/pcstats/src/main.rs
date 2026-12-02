@@ -48,11 +48,11 @@ fn main() -> eframe::Result {
             .with_inner_size([860.0, 620.0])
             .with_min_inner_size([640.0, 420.0])
             .with_transparent(true)
-            .with_title("Monitor de hardware"),
+            .with_title("PcStats"),
         ..Default::default()
     };
     eframe::run_native(
-        "Monitor de hardware",
+        "PcStats",
         options,
         Box::new(|cc| Ok(Box::new(MonitorApp::new(cc)))),
     )
@@ -681,7 +681,7 @@ impl eframe::App for MonitorApp {
                 ui.horizontal(|ui| {
                     let (rect, _) = ui.allocate_exact_size(Vec2::new(6.0, 6.0), Sense::hover());
                     ui.painter().rect_filled(rect, 3.0, theme::CPU);
-                    ui.label(RichText::new("Monitor").size(14.0).strong().color(theme::TEXT));
+                    ui.label(RichText::new("PcStats").size(14.0).strong().color(theme::TEXT));
                 });
                 ui.label(RichText::new("hardware em tempo real").size(10.5).color(theme::FAINT));
                 ui.add_space(12.0);

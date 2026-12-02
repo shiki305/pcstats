@@ -21,7 +21,7 @@ pub struct Logger {
     /// What the switch said when it was last saved, so [`Logger::flush`] only
     /// touches the disk when the user changed something.
     persisted: bool,
-    /// `%APPDATA%\pc-monitor\registro.csv`.
+    /// `%APPDATA%\pcstats\registro.csv`.
     path: Option<PathBuf>,
 }
 
@@ -109,19 +109,19 @@ impl Logger {
     }
 }
 
-/// `%APPDATA%\pc-monitor`, where the app keeps its few files.
+/// `%APPDATA%\pcstats`, where the app keeps its few files.
 fn base() -> Option<PathBuf> {
     let mut path = PathBuf::from(std::env::var_os("APPDATA")?);
-    path.push("pc-monitor");
+    path.push("pcstats");
     Some(path)
 }
 
-/// `%APPDATA%\pc-monitor\registro.csv`.
+/// `%APPDATA%\pcstats\registro.csv`.
 fn store_path() -> Option<PathBuf> {
     Some(base()?.join("registro.csv"))
 }
 
-/// `%APPDATA%\pc-monitor\registro.txt`, holding the switch.
+/// `%APPDATA%\pcstats\registro.txt`, holding the switch.
 fn switch_path() -> Option<PathBuf> {
     Some(base()?.join("registro.txt"))
 }

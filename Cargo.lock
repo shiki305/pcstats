@@ -1574,7 +1574,7 @@ name = "pawnio-modules"
 version = "0.1.0"
 
 [[package]]
-name = "pc-monitor"
+name = "pcstats"
 version = "0.1.0"
 dependencies = [
  "eframe",
