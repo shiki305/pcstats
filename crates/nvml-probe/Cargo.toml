@@ -1,0 +1,11 @@
+[package]
+name = "nvml-probe"
+description = "Prints every NVIDIA GPU reading NVML exposes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+sensor-nvml.workspace = true

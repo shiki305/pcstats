@@ -1,0 +1,13 @@
+[package]
+name = "oc-probe"
+description = "Checks which SMU mailbox accepts static clock and voltage commands"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+pawnio.workspace = true
+pawnio-modules.workspace = true
+sensor-ryzen.workspace = true

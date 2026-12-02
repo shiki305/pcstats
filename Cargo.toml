@@ -1,0 +1,40 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/pawnio",
+    "crates/pawnio-modules",
+    "crates/sensor-ryzen",
+    "crates/ryzen-tune",
+    "crates/sensor-nvml",
+    "crates/sensor-cpu-use",
+    "crates/sensor-memory",
+    "crates/sensor-hub",
+    "crates/lucide",
+    "crates/tctl-probe",
+    "crates/nvml-probe",
+    "crates/status-probe",
+    "crates/smu-probe",
+    "crates/oc-probe",
+    "crates/pc-monitor",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.85"
+
+[workspace.dependencies]
+pawnio = { path = "crates/pawnio" }
+pawnio-modules = { path = "crates/pawnio-modules" }
+sensor-ryzen = { path = "crates/sensor-ryzen" }
+ryzen-tune = { path = "crates/ryzen-tune" }
+sensor-nvml = { path = "crates/sensor-nvml" }
+sensor-cpu-use = { path = "crates/sensor-cpu-use" }
+sensor-memory = { path = "crates/sensor-memory" }
+sensor-hub = { path = "crates/sensor-hub" }
+lucide = { path = "crates/lucide" }
+
+[profile.release]
+lto = true
+codegen-units = 1

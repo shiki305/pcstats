@@ -1,0 +1,13 @@
+[package]
+name = "status-probe"
+description = "One-shot probe of every sensor the app can read"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+sensor-cpu-use.workspace = true
+sensor-memory.workspace = true
+sensor-ryzen.workspace = true

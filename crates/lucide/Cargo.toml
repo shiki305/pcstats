@@ -1,0 +1,9 @@
+[package]
+name = "lucide"
+description = "Lucide icon outlines as polylines, for painting with any backend"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]

@@ -1,0 +1,13 @@
+[package]
+name = "sensor-hub"
+description = "Collects every sensor into one snapshot"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+sensor-cpu-use.workspace = true
+sensor-memory.workspace = true
+sensor-nvml.workspace = true
+sensor-ryzen.workspace = true

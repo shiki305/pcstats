@@ -1,0 +1,9 @@
+[package]
+name = "sensor-memory"
+description = "Physical-memory usage from GlobalMemoryStatusEx"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]

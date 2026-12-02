@@ -1,0 +1,9 @@
+[package]
+name = "sensor-cpu-use"
+description = "CPU usage percentage from the Windows PDH counters"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]

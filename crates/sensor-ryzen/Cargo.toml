@@ -1,0 +1,11 @@
+[package]
+name = "sensor-ryzen"
+description = "AMD Ryzen sensors read through the PawnIO AMDFamily17 module"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+pawnio.workspace = true
+pawnio-modules.workspace = true

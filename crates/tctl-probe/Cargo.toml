@@ -1,0 +1,12 @@
+[package]
+name = "tctl-probe"
+description = "Marco 1 probe: read the Ryzen package temperature"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+pawnio.workspace = true
+sensor-ryzen.workspace = true

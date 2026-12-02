@@ -1,0 +1,9 @@
+[package]
+name = "pawnio-modules"
+description = "Official PawnIO modules, embedded at compile time"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]

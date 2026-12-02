@@ -1,0 +1,24 @@
+[package]
+name = "pc-monitor"
+description = "Desktop window with CPU, GPU and memory sensors"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[[bin]]
+name = "pc-monitor"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.32", default-features = false, features = [
+    "default_fonts",
+    "glow",
+] }
+lucide.workspace = true
+sensor-hub.workspace = true
+sensor-nvml.workspace = true
+ryzen-tune.workspace = true
+egui_plot = { version = "0.33", default-features = false }
+raw-window-handle = "0.6"

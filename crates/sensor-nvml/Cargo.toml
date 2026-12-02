@@ -1,0 +1,10 @@
+[package]
+name = "sensor-nvml"
+description = "NVIDIA GPU sensors via NVML"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+nvml-wrapper = "0.13"
